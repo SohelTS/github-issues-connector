@@ -1,0 +1,15 @@
+services:
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: connector
+      MYSQL_USER: connector
+      MYSQL_PASSWORD: connector
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uconnector", "-pconnector"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
